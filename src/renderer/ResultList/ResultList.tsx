@@ -163,9 +163,9 @@ export default function ResultList(props: Props) {
             }
             {props.keyword.trim() !== '' && (
                 <div 
-                    className="result-item google-item" 
+                    className={`result-item google-item ${selectedIndex === totalItems - 1 ? "selected" : ""}`}
                     onClick={handleGoogleSearch} 
-                    onMouseEnter={handleGoogleSearch} 
+                    onMouseEnter={() => setSelectedIndex(totalItems - 1)} 
                     ref={(el) => { itemRefs.current[totalItems - 1] = el; }}
                 >
                     <FaGooglePlusG className="google-icon" size={40} />
