@@ -21,7 +21,7 @@ export function createWindow(isMac: boolean, isWindows: boolean) {
         titleBarStyle: isWindows ? "hidden" : undefined,
         
         show: false,
-        resizable: isWindows,
+        resizable: isLocalTest || isWindows,
 
         // resizable: true,
 

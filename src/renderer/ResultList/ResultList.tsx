@@ -29,32 +29,13 @@ export default function ResultList(props: Props) {
         if (selectedIndex < 0) return;
 
         const selectedElement = itemRefs.current[selectedIndex];
-        const container = selectedElement?.parentElement;
 
-        if (!selectedElement || !container) return;
+        if (!selectedElement) return;
 
-        const containerRect = container.getBoundingClientRect();
-        const itemRect = selectedElement.getBoundingClientRect();
-
-        // item 相对于滚动容器可视区域的位置
-        const itemTop = itemRect.top - containerRect.top;
-        const itemBottom = itemRect.bottom - containerRect.top;
-
-        // 顶部被遮住时，向上滚动，并留出少量间距
-        if (itemTop < 0) {
-            container.scrollTo({
-                top: container.scrollTop + itemTop - 4,
-                behavior: "smooth",
-            });
-        }
-        // 底部超出可视区域时，向下滚动
-        else if (itemBottom > container.clientHeight) {
-            container.scrollTo({
-                top: container.scrollTop +
-                    (itemBottom - container.clientHeight) + 4,
-                behavior: "smooth",
-            });
-        }
+        selectedElement.scrollIntoView({
+            block: "nearest",
+            behavior: "smooth",
+        });
     }, [selectedIndex]);
 
     useEffect(() => {
@@ -162,10 +143,10 @@ export default function ResultList(props: Props) {
                 ))
             }
             {props.keyword.trim() !== '' && (
-                <div 
+                <div
                     className={`result-item google-item ${selectedIndex === totalItems - 1 ? "selected" : ""}`}
-                    onClick={handleGoogleSearch} 
-                    onMouseEnter={() => setSelectedIndex(totalItems - 1)} 
+                    onClick={handleGoogleSearch}
+                    onMouseEnter={() => setSelectedIndex(totalItems - 1)}
                     ref={(el) => { itemRefs.current[totalItems - 1] = el; }}
                 >
                     <FaGooglePlusG className="google-icon" size={40} />
