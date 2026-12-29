@@ -5,11 +5,10 @@ import { applyMode } from "../bootstrap/applyMode";
 import { IndexMode } from "../../share/type";
 import logger from "../../share/utils/mainLogger";
 import { app } from "electron";
-import { WorkspacesService } from "../../services/WorkspacesService";
 
 const logDir = path.join(app.getPath("userData"), "logs");
 
-export function startIndexer(workspaces: string[], fileService: FileService, workspacesService: WorkspacesService, mode: IndexMode = IndexMode.RELOAD) {
+export function startIndexer(workspaces: string[], fileService: FileService, mode: IndexMode = IndexMode.RELOAD) {
     logger.info(`[Indexer] Started | mode=${IndexMode[mode]} workspaces=${workspaces.length}`);
     const worker = fork(path.join(__dirname, "./indexer-worker.js"), [], {
         env: {
@@ -53,8 +52,7 @@ export function startIndexer(workspaces: string[], fileService: FileService, wor
                 applyMode(Array.from(workspaceCount.entries()).map(([ws, dirCount]) => ({
                     ws,
                     dirCount,
-                    fileService: fileService,
-                    workspacesService: workspacesService
+                    indexService: fileService
                 })));
             });
         }
