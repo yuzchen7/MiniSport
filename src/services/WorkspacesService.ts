@@ -23,7 +23,7 @@ export class WorkspacesService {
         
         if (isNewPath) {
             this.wsRepo.add(workspace);
-            startIndexer([workspace], this.fileService, IndexMode.NEW_PATH_ADD);
+            startIndexer([workspace], this.fileService, this, IndexMode.NEW_PATH_ADD);
             logger.info(`[Workspace] Added | path=${workspace}`);
         } else {
             logger.info(`[Workspace] Already exists | path=${workspace}`);
@@ -58,4 +58,7 @@ export class WorkspacesService {
         return this.wsRepo.getAll();
     }
 
+    get index() {
+        return this.wsRepo;
+    }
 }
