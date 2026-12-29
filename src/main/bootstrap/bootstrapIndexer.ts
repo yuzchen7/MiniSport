@@ -24,7 +24,7 @@ export async function bootstrapIndexer() {
     const fileService = new FileService(fileRepository); // ⚠️如果你还没改可先留
     const workspacesService = new WorkspacesService(workspacesRepository, fileService);
 
-    const start = () => { startIndexer(workspaces, fileService); }
+    const start = () => { startIndexer(workspaces, fileService, workspacesService); }
 
     logger.info(`[Indexer] Initialized | workspaces=${workspaces.length} duration=${Math.round(performance.now() - startTime)}ms`);
 

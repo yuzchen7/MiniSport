@@ -1,6 +1,6 @@
 {
   "name": "minisport",
-  "version": "1.4.7",
+  "version": "1.4.9",
   "main": "dist/main/main.js",
   "description": "A file index system with Spotlight-like search capabilities",
   "scripts": {
